@@ -40,19 +40,23 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Full-stack developer, Bangkok</p>
-        <h1>Zwe Yan Naing</h1>
+      <p class="eyebrow">Full-stack developer, Bangkok</p>
+      <h1>Zwe Yan<br>Naing</h1>
+      <div class="hero-intro">
         <p class="lede">I build web interfaces and the services behind them, and I test what I ship.</p>
-        <p class="sub">I was the main frontend engineer on a video streaming platform that is live in production. I am in my final year of Computer Science at Rangsit University, and I am looking for a software engineering internship in Tokyo in 2027.</p>
-        <p class="cta">
-          <a href="#work">Selected work</a>
-          <a href="https://github.com/palademian-jose" rel="noopener">GitHub</a>
-          <a href="mailto:aquilusnorman101@gmail.com">Email</a>
-        </p>
+        <div>
+          <p class="sub">I was the main frontend engineer on a video streaming platform that is live in production. I am in my final year of Computer Science at Rangsit University, and I am looking for a software engineering internship in Tokyo in 2027.</p>
+          <p class="cta">
+            <a href="#work">Selected work</a>
+            <a href="https://github.com/palademian-jose" rel="noopener">GitHub</a>
+            <a href="mailto:aquilusnorman101@gmail.com">Email</a>
+          </p>
+        </div>
       </div>
+    </section>
 
-      <div class="trace" aria-label="Projects, drawn as a request trace">
+    <section class="band" aria-label="Projects, drawn as a request trace">
+      <div class="trace" id="trace">
         <div class="trace-head">
           <span class="trace-title">portfolio.load</span>
           <span class="legend"><span class="k a">frontend</span><span class="k b">backend, full stack</span><span class="k c">ML and LLM</span></span>
@@ -69,7 +73,10 @@
           <li><a class="span end c" href="#more" style="--x:66;--w:22;--d:8"><span class="s-name">briefing-agent</span><span class="s-bar"><i></i></span><span class="s-note">fault-injection tested</span></a></li>
           <li><a class="span end c" href="#more" style="--x:78;--w:20;--d:9"><span class="s-name">llm-distill</span><span class="s-bar"><i></i></span><span class="s-note">17 ms on a CPU</span></a></li>
         </ol>
-        <p class="trace-foot">Each bar is a project, drawn like a request trace. I built a viewer for real traces: see Trace Explorer. Select a bar to go to the project.</p>
+        <div class="trace-foot">
+          <p>Each bar is a project, drawn like a request trace. I built a viewer for real traces: see Trace Explorer. Select a bar to go to the project.</p>
+          <button type="button" id="replay">Replay</button>
+        </div>
       </div>
     </section>
 

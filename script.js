@@ -18,5 +18,14 @@
   });
   label();
 
+  // Replay the trace drawing. Removing and re-adding the class restarts the CSS animation.
+  var trace = document.getElementById('trace');
+  document.getElementById('replay').addEventListener('click', function () {
+    trace.classList.remove('play');
+    void trace.offsetWidth;
+    trace.classList.add('play');
+  });
+  trace.classList.add('play');
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
