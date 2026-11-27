@@ -84,8 +84,10 @@ h1 {
   font-size: clamp(64px, 14.5vw, 176px);
   line-height: 0.86; letter-spacing: -0.055em; font-weight: 600;
 }
+.reading { margin-top: 28px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.reading [lang="ja"] { font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; font-size: 16px; color: var(--text); margin: 0 10px 0 6px; }
 .hero-intro {
-  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--text);
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--text);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px;
 }
 .lede { font-size: clamp(22px, 2.5vw, 30px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; max-width: 17em; }
