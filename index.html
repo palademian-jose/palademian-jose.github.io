@@ -8,17 +8,21 @@
   <meta property="og:title" content="Zwe Yan Naing · Full-stack developer">
   <meta property="og:description" content="Web interfaces and the services behind them. React, TypeScript, Go, Python.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='4' y='7' width='20' height='5' fill='%231d3fd1'/%3E%3Crect x='9' y='14' width='14' height='5' fill='%23111111'/%3E%3Crect x='14' y='21' width='14' height='5' fill='%231d3fd1'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1d3fd1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3fd1'/%3E%3Crect x='4' y='7' width='20' height='5' fill='%23ffffff'/%3E%3Crect x='9' y='14' width='14' height='5' fill='%23000000'/%3E%3Crect x='14' y='21' width='14' height='5' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      // If the main script never runs, show everything without motion.
+      setTimeout(function () { if (!window.__portfolio) r.classList.remove('js'); }, 3000);
       try {
         var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (t === 'light' || t === 'dark') r.dataset.theme = t;
       } catch (e) {}
     })();
   </script>
@@ -26,61 +30,70 @@
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <header class="nav">
-    <a class="brand" href="#top">Zwe Yan Naing</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#more">More</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme" type="button" id="theme">Theme</button>
+  <header class="nav" id="nav">
+    <div class="nav-row">
+      <a class="brand" href="#top">Zwe Yan Naing</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#more">More</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button" id="theme">Theme</button>
+    </div>
+    <div class="pagetrace" id="pagetrace" aria-hidden="true"></div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Full-stack developer, Bangkok</p>
-      <h1>Zwe Yan<br>Naing</h1>
-      <p class="reading">Say it: <span lang="ja">ズウェー・ヤン・ナイン</span> <span class="romaji">zuwē yan nain</span></p>
-      <div class="hero-intro">
-        <p class="lede">I build web interfaces and the services behind them, and I test what I ship.</p>
-        <div>
-          <p class="sub">I am in my final year of Computer Science at Rangsit University, and I am looking for a software engineering internship in Tokyo in 2027.</p>
-          <p class="cta">
-            <a href="#work">Selected work</a>
-            <a href="https://github.com/palademian-jose" rel="noopener">GitHub</a>
-            <a href="mailto:aquilusnorman101@gmail.com">Email</a>
-          </p>
+    <div class="field">
+      <section class="hero" id="hero">
+        <canvas class="hero-canvas" id="field" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <p class="eyebrow"><span class="sr">Full-stack developer, Bangkok</span><span aria-hidden="true" data-decode>Full-stack developer, Bangkok</span></p>
+          <h1 id="name" aria-label="Zwe Yan Naing"><span class="line" aria-hidden="true">Zwe Yan</span><span class="line" aria-hidden="true">Naing</span></h1>
+          <p class="reading">Say it: <span lang="ja">ズウェー・ヤン・ナイン</span> <span class="romaji">zuwē yan nain</span></p>
+          <div class="hero-intro">
+            <p class="lede">I build web interfaces and the services behind them, and I test what I ship.</p>
+            <div>
+              <p class="sub">I am in my final year of Computer Science at Rangsit University, and I am looking for a software engineering internship in Tokyo in 2027.</p>
+              <p class="cta">
+                <a class="btn solid" href="#work">Selected work</a>
+                <a class="btn" href="https://github.com/palademian-jose" rel="noopener">GitHub</a>
+                <a class="btn" href="mailto:aquilusnorman101@gmail.com">Email</a>
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+        <a class="scroll-cue" href="#trace-band" aria-label="Scroll to the project trace"><i></i></a>
+      </section>
 
-    <section class="band" aria-label="Projects, drawn as a request trace">
-      <div class="trace" id="trace">
-        <div class="trace-head">
-          <span class="trace-title">portfolio.load</span>
-          <span class="legend"><span class="k a">frontend</span><span class="k b">backend, full stack</span><span class="k c">ML and LLM</span></span>
+      <section class="band" id="trace-band" aria-label="Projects, drawn as a request trace">
+        <div class="trace" id="trace">
+          <div class="trace-head">
+            <span class="trace-title">portfolio.load</span>
+            <span class="legend"><span class="k a">frontend</span><span class="k b">backend, full stack</span><span class="k c">ML and LLM</span></span>
+          </div>
+          <ol class="spans">
+            <li><a class="span root" href="#work" style="--x:0;--w:100;--d:0"><span class="s-name">zwe-yan-naing</span><span class="s-bar"><i></i></span><span class="s-note">full-stack</span></a></li>
+            <li><a class="span b" href="#p-swap" style="--x:10;--w:40;--d:1"><span class="s-name">campus-swap</span><span class="s-bar"><i></i></span><span class="s-note">Go · race-tested</span></a></li>
+            <li><a class="span a" href="#p-trace" style="--x:14;--w:38;--d:2"><span class="s-name">trace-explorer</span><span class="s-bar"><i></i></span><span class="s-note">54 tests · 0 a11y issues</span></a></li>
+            <li><a class="span b" href="#p-nhs" style="--x:26;--w:34;--d:3"><span class="s-name">nhs-nearby</span><span class="s-bar"><i></i></span><span class="s-note">3 platforms, 1 codebase</span></a></li>
+            <li><a class="span c" href="#p-fraud" style="--x:38;--w:30;--d:4"><span class="s-name">fraud-scoring</span><span class="s-bar"><i></i></span><span class="s-note">PR-AUC 0.78</span></a></li>
+            <li><a class="span end c" href="#more" style="--x:50;--w:22;--d:5"><span class="s-name">docs-rag</span><span class="s-bar"><i></i></span><span class="s-note">222 eval questions</span></a></li>
+            <li><a class="span end c" href="#more" style="--x:58;--w:20;--d:6"><span class="s-name">llm-evalops</span><span class="s-bar"><i></i></span><span class="s-note">CI quality gate</span></a></li>
+            <li><a class="span end c" href="#more" style="--x:66;--w:22;--d:7"><span class="s-name">briefing-agent</span><span class="s-bar"><i></i></span><span class="s-note">fault-injection tested</span></a></li>
+            <li><a class="span end c" href="#more" style="--x:78;--w:20;--d:8"><span class="s-name">llm-distill</span><span class="s-bar"><i></i></span><span class="s-note">17 ms on a CPU</span></a></li>
+          </ol>
+          <div class="trace-foot">
+            <p>Each bar is a project, drawn like a request trace. I built a viewer for real traces: see Trace Explorer. Select a bar to go to the project.</p>
+            <button type="button" id="replay">Replay</button>
+          </div>
         </div>
-        <ol class="spans">
-          <li><a class="span root" href="#work" style="--x:0;--w:100;--d:0"><span class="s-name">zwe-yan-naing</span><span class="s-bar"><i></i></span><span class="s-note">full-stack</span></a></li>
-          <li><a class="span b" href="#p-swap" style="--x:10;--w:40;--d:1"><span class="s-name">campus-swap</span><span class="s-bar"><i></i></span><span class="s-note">Go · race-tested</span></a></li>
-          <li><a class="span a" href="#p-trace" style="--x:14;--w:38;--d:2"><span class="s-name">trace-explorer</span><span class="s-bar"><i></i></span><span class="s-note">54 tests · 0 a11y issues</span></a></li>
-          <li><a class="span b" href="#p-nhs" style="--x:26;--w:34;--d:3"><span class="s-name">nhs-nearby</span><span class="s-bar"><i></i></span><span class="s-note">3 platforms, 1 codebase</span></a></li>
-          <li><a class="span c" href="#p-fraud" style="--x:38;--w:30;--d:4"><span class="s-name">fraud-scoring</span><span class="s-bar"><i></i></span><span class="s-note">PR-AUC 0.78</span></a></li>
-          <li><a class="span end c" href="#more" style="--x:50;--w:22;--d:5"><span class="s-name">docs-rag</span><span class="s-bar"><i></i></span><span class="s-note">222 eval questions</span></a></li>
-          <li><a class="span end c" href="#more" style="--x:58;--w:20;--d:6"><span class="s-name">llm-evalops</span><span class="s-bar"><i></i></span><span class="s-note">CI quality gate</span></a></li>
-          <li><a class="span end c" href="#more" style="--x:66;--w:22;--d:7"><span class="s-name">briefing-agent</span><span class="s-bar"><i></i></span><span class="s-note">fault-injection tested</span></a></li>
-          <li><a class="span end c" href="#more" style="--x:78;--w:20;--d:8"><span class="s-name">llm-distill</span><span class="s-bar"><i></i></span><span class="s-note">17 ms on a CPU</span></a></li>
-        </ol>
-        <div class="trace-foot">
-          <p>Each bar is a project, drawn like a request trace. I built a viewer for real traces: see Trace Explorer. Select a bar to go to the project.</p>
-          <button type="button" id="replay">Replay</button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section id="work" class="block">
+    <section id="work" class="block" data-trace>
       <header class="block-head">
         <h2>Selected work</h2>
       </header>
@@ -154,7 +167,7 @@
       </article>
     </section>
 
-    <section id="more" class="block">
+    <section id="more" class="block" data-trace>
       <header class="block-head">
         <h2>More projects</h2>
       </header>
@@ -192,7 +205,7 @@
       </div>
     </section>
 
-    <section id="skills" class="block">
+    <section id="skills" class="block" data-trace>
       <header class="block-head">
         <h2>Skills</h2>
       </header>
@@ -205,7 +218,7 @@
       </dl>
     </section>
 
-    <section id="about" class="block about">
+    <section id="about" class="block about" data-trace>
       <header class="block-head">
         <h2>About</h2>
       </header>
@@ -215,7 +228,7 @@
           <p>Since then I have moved down the stack, into APIs, data and the evaluation of machine learning systems. I like projects where the write-up is honest about what was measured and what was not.</p>
           <p>I am looking for a software engineering internship in Tokyo in 2027 and a full-time role in Japan after graduation.</p>
         </div>
-        <ul class="timeline">
+        <ul class="timeline" id="timeline">
           <li><span>2027</span><div><b>B.Sc. Computer Science</b>Rangsit University, Thailand · expected May · GPA 3.5 / 4.00</div></li>
           <li><span>2026</span><div><b>Rangsit University Hackathon</b>Built Reform</div></li>
           <li><span>2025</span><div><b>Bolt Hackathon</b>Built Mentabyte, solo</div></li>
@@ -224,13 +237,16 @@
       </div>
     </section>
 
-    <section id="contact" class="block contact">
-      <h2>Contact</h2>
-      <p class="contact-line">Have a role or a question? Write to me.</p>
-      <p class="contact-links">
-        <a href="mailto:aquilusnorman101@gmail.com">aquilusnorman101@gmail.com</a>
-        <a href="https://github.com/palademian-jose" rel="noopener">github.com/palademian-jose</a>
-      </p>
+    <section id="contact" class="contact" data-trace>
+      <canvas class="contact-canvas" id="field2" aria-hidden="true"></canvas>
+      <div class="contact-inner">
+        <h2>Contact</h2>
+        <p class="contact-line">Have a role or a question? Write to me.</p>
+        <p class="contact-links">
+          <a class="mail" href="mailto:aquilusnorman101@gmail.com">aquilusnorman101@gmail.com</a>
+          <a href="https://github.com/palademian-jose" rel="noopener">github.com/palademian-jose</a>
+        </p>
+      </div>
     </section>
   </main>
 
