@@ -1,0 +1,143 @@
+/* Motion for the page. styles.css is complete without this file.
+   Every hidden start state needs `.js` and a visitor who has not asked for reduced motion.
+   One idea runs through it: a solid bar is recorded from the left, then uncovers what it holds. */
+
+:root {
+  --m-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --m-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --m-bar: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Not motion, but belongs to page.js ---------- */
+.menu-open, .menu-open body { overflow: hidden; }
+
+/* Theme change: a hard step. The wipe below, where supported, does the rest. */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
+/* Figures while they count: the real text keeps its place and its width, unpainted */
+.count { position: relative; display: inline-block; white-space: pre; -webkit-text-fill-color: transparent; }
+.count::after {
+  content: attr(data-now);
+  content: attr(data-now) / "";
+  position: absolute; left: 0; top: 0;
+  font-variant-numeric: tabular-nums;   /* digits hold still while they change */
+  -webkit-text-fill-color: currentColor;
+}
+
+/* The trace under the canvas: the canvas draws the bars until they have settled */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .trace.handoff .s-bar i { opacity: 0; transition: none; animation: none; }
+  .js .trace.handoff .s-note { opacity: 0; transition: opacity 0.12s linear; }
+  .js .trace.handoff.settled .s-bar i { opacity: 1; }
+  .js .trace.handoff .span.docked .s-note { opacity: 1; transition: opacity 0.35s var(--m-ease); }
+  .js .trace.handoff.settled .s-note { opacity: 1; transition: opacity 0.35s var(--m-ease) calc(var(--d, 0) * 30ms); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.loaded { scroll-behavior: smooth; }
+
+  /* A bar grows over its place, then leaves to the right... */
+  @keyframes bar-pass {
+    0% { transform: scaleX(0); transform-origin: left; animation-timing-function: var(--m-bar); }
+    50% { transform: scaleX(1); transform-origin: left; }
+    50.01% { transform: scaleX(1); transform-origin: right; animation-timing-function: var(--m-bar); }
+    100% { transform: scaleX(0); transform-origin: right; }
+  }
+  /* ...and this is uncovered along its trailing edge. */
+  @keyframes uncover {
+    0%, 50% { clip-path: inset(-20% 100% -30% -10%); animation-timing-function: var(--m-bar); }
+    100% { clip-path: inset(-20% -10% -30%); }
+  }
+  @keyframes appear { from { opacity: 0; } }
+
+  /* ---------- Opening ---------- */
+  .js.pre:not(.loaded) #name .line { opacity: 0; }   /* `pre` lasts 1.2 s at most, see index.html */
+
+  #name .ch { display: inline-block; white-space: pre; }
+  .ch { --at: calc(var(--i) * 62ms); }
+  /* An empty inline-block stands on the baseline, so this bar is as tall as a capital */
+  .ch > i {
+    display: inline-block; height: 0.686em;
+    width: calc(100% - 0.03em); margin-right: calc(-100% + 0.03em);
+    background: currentColor;
+    animation: bar-pass 640ms var(--at) both;
+  }
+  .ch > b {
+    display: inline-block; width: 100%; font-weight: inherit; white-space: pre;
+    animation:
+      uncover 640ms var(--at) both,
+      widen 480ms var(--m-out) calc(var(--at) + 300ms) both;
+  }
+  @keyframes widen { from { font-stretch: 62%; } }
+
+
+  /* ---------- Theme: the new one is drawn over the old one, left to right ---------- */
+  .theme-wipe::view-transition-old(root) { animation: none; }
+  .theme-wipe::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-wipe 520ms var(--m-bar) both;
+  }
+  @keyframes theme-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* ---------- Section titles and the contact line ---------- */
+  .ink { display: block; }
+  .js .ink { clip-path: inset(-20% 100% -30% 0); transition: clip-path 640ms var(--m-bar); }
+  .js .in > .ink { clip-path: inset(-20% -2% -30% 0); }
+
+  /* ---------- Screenshots ---------- */
+  .js .shot { position: relative; }
+  .shot-bar {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: var(--bar); transform: scaleX(0);
+  }
+  .js .shot:not(.in) img { opacity: 0; }   /* not clipped: a clipped lazy image is never fetched */
+  .js .shot.in img { animation: uncover 900ms both; }
+  .js .shot.in .shot-bar { animation: bar-pass 900ms both; }
+
+  /* Three platforms, one codebase: the phones start apart and line up as they come in.
+     They are at rest, and sharp, before anyone reads them. */
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .js .phones { view-timeline: --phones block; overflow: clip; }
+    .js .phone {
+      animation: line-up linear both;
+      animation-timeline: --phones;
+      animation-range: cover 0% cover 42%;
+    }
+    .js .phone:nth-child(1) { --apart: 5vw; }
+    .js .phone:nth-child(2) { --apart: 14vw; }
+    .js .phone:nth-child(3) { --apart: 23vw; }
+    @keyframes line-up { from { transform: translateY(var(--apart)); } to { transform: none; } }
+  }
+
+  /* ---------- Fraud: 28 columns of payments, then the one ---------- */
+  .js .odds:not(.in) .odds-grid { clip-path: inset(0 100% 0 0); }
+  .js .odds.in .odds-grid { animation: lay-out 900ms steps(28) both; }
+  @keyframes lay-out { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .js .odds:not(.in) .odds-grid i { scale: 0; }
+  .js .odds.in .odds-grid i { animation: mark 700ms var(--m-out) 950ms both; }
+  @keyframes mark { 0% { scale: 0; } 45% { scale: 1.7; } 100% { scale: 1; } }
+
+  /* ---------- Trace without the canvas ---------- */
+  .js .trace.waiting .s-bar i { transform: scaleX(0); }
+  .js .trace.waiting .s-note { opacity: 0; }
+  .trace.play .s-bar i { transform-origin: left; animation: draw 600ms var(--m-ease) calc(var(--x) * 12ms) both; }
+  .trace.play .s-note { animation: appear 300ms linear calc((var(--x) + var(--w)) * 12ms) both; }
+  @keyframes draw { from { transform: scaleX(0); } }
+
+  /* ---------- Phone menu: the panel is drawn from the left like everything else ---------- */
+  @media (max-width: 759.98px) {
+    .js .nav-links { clip-path: inset(0 100% 0 0); transition: clip-path 300ms var(--m-bar), visibility 0s 300ms; }
+    .js .nav.open .nav-links { clip-path: inset(0); transition-delay: 0s; }
+  }
+
+  /* ---------- Press ---------- */
+  .btn, .theme, .menu, .copy, #replay, #race-run { transition-property: background-color, border-color, color, translate; transition-duration: 160ms; }
+  .btn:active, .theme:active, .menu:active, .copy:active, #replay:active, #race-run:active { translate: 0 2px; transition-duration: 0ms; }
+}
+
+/* Reduced motion: Replay was asked for, so the bars come back one by one, without moving */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .trace.play .s-bar i, .trace.play .s-note { animation: appear-still 200ms linear calc(var(--d) * 70ms) both; }
+  @keyframes appear-still { from { opacity: 0; } }
+}
