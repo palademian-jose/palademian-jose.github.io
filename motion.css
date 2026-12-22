@@ -130,7 +130,11 @@
     .js .nav.open .nav-links { clip-path: inset(0); transition-delay: 0s; }
   }
 
+  /* ---------- Playgrounds are uncovered from the left, once they are ready ---------- */
+  .playground.ready { animation: theme-wipe 520ms var(--m-bar) both; }
+
   /* ---------- Press ---------- */
+  .play-open:active { translate: 0 2px; }
   .btn, .theme, .menu, .copy, #replay, #race-run { transition-property: background-color, border-color, color, translate; transition-duration: 160ms; }
   .btn:active, .theme:active, .menu:active, .copy:active, #replay:active, #race-run:active { translate: 0 2px; transition-duration: 0ms; }
 }

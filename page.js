@@ -524,6 +524,41 @@
     }
   });
 
+  /* ---------- Playgrounds: the code and data of one are fetched when it is first opened ---------- */
+  feature(function playgrounds() {
+    all('[data-play]').forEach(function (button) {
+      var name = button.dataset.play;
+      var panel = $('play-' + name);
+      var label = button.querySelector('.play-label');
+      var project = panel.closest('.project, li');
+      var ready = null;
+
+      function set(open) {
+        button.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Close playground' : 'Try it here';
+        panel.hidden = !open;
+        project.classList.toggle('playing', open);
+      }
+      function start() {
+        set(true);
+        if (!ready) panel.textContent = '';
+        ready = ready || import('./play/play.js').then(function (play) { return play.open(name, panel); });
+        ready.then(function (field) {
+          panel.classList.add('ready');
+          panel.scrollIntoView({ block: 'start' });
+          // On a touch screen, focus would bring up the keyboard over the answer
+          if (field && window.matchMedia('(pointer: fine)').matches) field.focus({ preventScroll: true });
+        }).catch(function () {
+          ready = null;
+          panel.textContent = 'This playground could not be loaded. Check your connection, then close it and try again.';
+        });
+      }
+      button.hidden = false;
+      button.addEventListener('click', function () { if (panel.hidden) start(); else set(false); });
+      if (location.hash === '#play-' + name) start();   // a link straight to a playground
+    });
+  });
+
   /* ---------- Copy the address ---------- */
   feature(function copy() {
     var button = $('copy');

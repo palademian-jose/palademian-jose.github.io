@@ -137,10 +137,11 @@
           <p class="p-tag">Frontend, tooling</p>
         </header>
         <div class="shot"><img src="assets/trace-explorer.webp" width="1440" height="900" alt="Trace Explorer showing cost, latency percentiles and a table of LLM calls loaded from a sample log file." loading="lazy" decoding="async"></div>
+        <div class="playground pg-trace" id="play-trace" role="region" aria-label="Trace Explorer playground" hidden></div>
         <div class="p-body">
           <p>Drop in a log of LLM calls and see where the time and money went. It runs entirely in the browser, so the file never leaves your tab. A span waterfall, cost and latency charts, and a view that compares two runs.</p>
           <p class="built">Built with React, TypeScript, Vite and Playwright.</p>
-          <p class="links"><a href="https://palademian-jose.github.io/trace-explorer/" rel="noopener">Live demo</a><a href="https://github.com/palademian-jose/trace-explorer" rel="noopener">Code</a></p>
+          <p class="links"><button type="button" class="play-open" data-play="trace" aria-expanded="false" aria-controls="play-trace" hidden><span class="play-label">Try it here</span><span class="sr">: Trace Explorer</span></button><a href="https://palademian-jose.github.io/trace-explorer/" rel="noopener">Live demo</a><a href="https://github.com/palademian-jose/trace-explorer" rel="noopener">Code</a></p>
         </div>
         <dl class="facts">
           <div><dt>54</dt><dd>automated tests</dd></div>
@@ -162,13 +163,14 @@
         <div class="p-body">
           <p>Find the nearest GP, pharmacy, dentist or hospital in Scotland from open NHS data. One TypeScript codebase for iOS, Android and web, with a Python API behind it. Plain-English questions are answered only after code checks every distance against the data.</p>
           <p class="built">Built with Expo (React Native), FastAPI and DuckDB.</p>
-          <p class="links"><a href="https://github.com/palademian-jose/scotland-nhs-nearby" rel="noopener">Code</a></p>
+          <p class="links"><button type="button" class="play-open" data-play="nhs" aria-expanded="false" aria-controls="play-nhs" hidden><span class="play-label">Try it here</span><span class="sr">: NHS Nearby Scotland</span></button><a href="https://github.com/palademian-jose/scotland-nhs-nearby" rel="noopener">Code</a></p>
         </div>
         <dl class="facts">
           <div><dt>3</dt><dd>platforms, one codebase</dd></div>
           <div><dt>136</dt><dd>automated tests</dd></div>
           <div><dt>40</dt><dd>test questions, failures kept visible</dd></div>
         </dl>
+        <div class="playground pg-nhs" id="play-nhs" role="region" aria-label="NHS Nearby Scotland playground" hidden></div>
       </article>
 
       <article class="project cat-c" id="p-fraud">
@@ -203,13 +205,19 @@
           <p class="row-tag">Retrieval</p>
           <p class="row-text">Question answering over documentation that cites the exact source lines, and refuses when the docs do not cover the question.</p>
           <p class="row-foot">222 test questions in CI</p>
-        </a></li>
+        </a>
+          <p class="row-play"><button type="button" class="play-open" data-play="docs" aria-expanded="false" aria-controls="play-docs" hidden><span class="play-label">Try it here</span><span class="sr">: Docs RAG</span></button></p>
+          <div class="playground pg-docs" id="play-docs" role="region" aria-label="Docs RAG playground" hidden></div>
+        </li>
         <li><a class="row" href="https://github.com/palademian-jose/llm-evalops" rel="noopener">
           <h3>LLM EvalOps</h3>
           <p class="row-tag">Evaluation</p>
           <p class="row-text">A toolkit that scores an LLM app on a fixed test set and fails the build when quality drops. My other projects use it.</p>
           <p class="row-foot">Statistical CI gate</p>
-        </a></li>
+        </a>
+          <p class="row-play"><button type="button" class="play-open" data-play="gate" aria-expanded="false" aria-controls="play-gate" hidden><span class="play-label">Try it here</span><span class="sr">: LLM EvalOps</span></button></p>
+          <div class="playground pg-gate" id="play-gate" role="region" aria-label="LLM EvalOps playground" hidden></div>
+        </li>
         <li><a class="row" href="https://github.com/palademian-jose/briefing-agent" rel="noopener">
           <h3>Briefing Agent</h3>
           <p class="row-tag">Agents</p>

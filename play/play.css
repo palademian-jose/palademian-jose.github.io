@@ -1,0 +1,133 @@
+/* Inside the playgrounds. Loaded with play.js, so the page itself does not wait for it.
+   A playground is a cobalt field: white speaks, black marks a result, squares stay square. */
+
+.pg-nhs, .pg-docs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.pg-main { grid-column: 1 / 7; display: grid; gap: clamp(24px, 2.4vw, 36px); }
+.pg-note { grid-column: 1 / -1; margin-top: clamp(28px, 3vw, 44px); max-width: 84ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.playground button { min-height: 44px; }
+.small-head { font-size: 15px; font-weight: 600; }
+
+/* ---------- Asking ---------- */
+.ask label { display: block; font: 700 clamp(25px, 2.3vw, 36px)/1.1 var(--wide); font-stretch: 125%; letter-spacing: -0.025em; }
+.ask-line { display: flex; margin-top: 18px; }
+.ask input {
+  flex: 1; height: 60px; padding: 0 16px; border: 0; border-radius: 0; appearance: none;
+  background: #ffffff; color: #0d1020; font: 500 19px/1 var(--text);
+}
+.ask-line button { padding: 0 24px; background: #000000; color: #ffffff; font-weight: 700; }
+.ask-line button:hover { background: #ffffff; color: var(--cobalt); box-shadow: inset 0 0 0 2px var(--cobalt); }
+.examples { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.examples button { padding: 6px 14px; border: 1.5px solid rgba(255, 255, 255, 0.6); font-size: 16px; line-height: 1.3; text-align: left; }
+.examples button:hover, .gate-set button:hover { background: #ffffff; color: var(--cobalt); border-color: #ffffff; }
+
+.answer { font-size: clamp(20px, 1.75vw, 26px); font-weight: 600; line-height: 1.4; letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.answer code { font: inherit; background: rgba(0, 0, 0, 0.28); padding: 0 0.25em; }
+.checked { margin-top: 12px; color: var(--muted); }
+.cite {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: 0.12em; min-width: 26px; height: 26px;
+  background: #000000; color: #ffffff; font: 700 15px/1 var(--text); letter-spacing: 0;
+}
+.playground button.cite { min-height: 28px; min-width: 30px; position: relative; }
+.playground button.cite::after { content: ""; position: absolute; inset: -9px -7px; }   /* a finger-sized target */
+button.cite:hover, button.cite[aria-pressed="true"] { background: #ffffff; color: var(--cobalt); }
+
+/* ---------- The run, drawn like the trace at the top of the page ---------- */
+.run { font: 400 14px/1.4 var(--mono); }
+.run-head { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.55); }
+.run ol { padding-top: 8px; }
+.run li { display: grid; grid-template-columns: 9.6em minmax(0, 1fr) 5.4em; gap: 12px; align-items: center; min-height: 26px; }
+.run li > :last-child { text-align: right; }
+.run-bar { position: relative; height: 14px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px) 0 0 / 25% 100%; }
+.run-bar i { position: absolute; inset: 0 auto 0 calc(var(--x) * 1%); width: max(3px, calc(var(--w) * 1%)); background: #ffffff; }
+
+/* ---------- Map ---------- */
+.map { grid-column: 8 / -1; }
+.map canvas { display: block; width: 100%; aspect-ratio: 4 / 5; cursor: crosshair; background: var(--cobalt-deep); }
+.map figcaption { margin-top: 12px; font-size: 16px; }
+
+/* ---------- Passages and the page they come from ---------- */
+.found { margin-top: 8px; display: grid; gap: 4px; }
+.found button {
+  position: relative; isolation: isolate; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 6px 12px; text-align: left; font-size: 16px; line-height: 1.3; background: rgba(0, 0, 0, 0.2);
+}
+.found button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, 0.42); transform: scaleX(var(--w)); transform-origin: left; }
+.found button:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+.found button[aria-pressed="true"] { border-left: 6px solid #ffffff; }
+.pg-docs .pg-main { padding-right: clamp(0px, 2.4vw, 40px); }
+.page { grid-column: 7 / -1; background: #ffffff; color: #0d1020; --link: #1d3fd1; }
+.page-name { padding: 16px 20px 14px; font-size: 15px; line-height: 1.4; color: #4b5068; border-bottom: 1px solid #d6d9e6; overflow-wrap: anywhere; }
+.page-name b { display: block; font-size: 18px; color: #0d1020; }
+.page-lines { position: relative; height: clamp(420px, 46vw, 640px); overflow: auto; overscroll-behavior: contain; padding: 14px 0; counter-reset: line; font-size: 14.5px; line-height: 1.5; }
+.page-lines li { counter-increment: line; position: relative; padding: 0 20px 0 58px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.page-lines li::before { content: counter(line); position: absolute; left: 0; width: 42px; text-align: right; color: #666c86; font-variant-numeric: tabular-nums; }
+.page-lines .cited { background: #dfe5ff; box-shadow: inset 6px 0 0 #0d1020; }
+.page-lines:focus-visible { outline-color: #0d1020; outline-offset: -3px; }
+
+/* ---------- The gate ---------- */
+.gate-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; }
+.verdict { font: 800 clamp(44px, 7vw, 108px)/0.94 var(--wide); font-stretch: 125%; letter-spacing: -0.045em; }
+.meaning { margin-top: 16px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; }
+.gate-set { display: flex; flex-wrap: wrap; gap: 10px; }
+.gate-set button { padding: 0 18px; border: 1.5px solid rgba(255, 255, 255, 0.6); font-weight: 600; }
+.gate { margin-top: clamp(28px, 3.4vw, 52px); }
+.gate li {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); column-gap: clamp(20px, 3vw, 48px); align-items: center;
+  padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+.gate label { grid-column: 1; grid-row: 1 / 3; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.gate label code { display: block; margin-top: 2px; font: 400 15px/1.4 var(--text); color: var(--muted); }
+.track { grid-column: 2; position: relative; display: block; }
+.numbers { grid-column: 2; font-size: 15px; font-variant-numeric: tabular-nums; }
+.numbers output { font-weight: 700; }
+.rule { grid-column: 3; grid-row: 2; font-size: 15px; color: var(--muted); }
+.status { grid-column: 3; grid-row: 1; line-height: 1.35; font-size: 15px; }
+.status b { display: inline-block; margin-right: 10px; font-size: 20px; }
+.fails .status b { background: #000000; padding: 2px 10px; }
+.gate input {
+  --thumb: 14px;
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; cursor: ew-resize;
+  background: linear-gradient(#ffffff 0 0) 0 50% / var(--v) 14px no-repeat, linear-gradient(rgba(0, 0, 0, 0.35) 0 0) 0 50% / 100% 14px no-repeat;
+}
+.gate .fails input { background-image: repeating-linear-gradient(135deg, #ffffff 0 2px, transparent 2px 6px), linear-gradient(rgba(0, 0, 0, 0.35) 0 0); }
+.gate input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--thumb); height: 34px; background: #ffffff; border: 3px solid #000000; border-radius: 0; }
+.gate input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: 34px; background: #ffffff; border: 3px solid #000000; border-radius: 0; }
+.track::before, .track::after { content: ""; position: absolute; z-index: 1; width: 2px; pointer-events: none; }
+.track::before { left: min(var(--base), calc(100% - 2px)); top: 2px; height: 40px; background: #ffffff; opacity: 0.9; }
+.track::after { left: var(--limit); top: 32px; height: 12px; width: 4px; background: #000000; }
+
+/* ---------- Trace Explorer, running ---------- */
+.pg-trace iframe { display: block; width: 100%; height: clamp(560px, 62vw, 900px); border: 0; background: #ffffff; }
+.pg-trace .wait { padding: 0 0 12px; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .run-bar i { transform-origin: left; animation: run-draw 320ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) * 70ms) both; }
+  .found button::before { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes run-draw { from { transform: scaleX(0); } }
+}
+
+@media (max-width: 1080px) {
+  .pg-main, .pg-docs .pg-main, .map, .page { grid-column: 1 / -1; padding-right: 0; }
+  .map, .page { margin-top: 36px; }
+  .map canvas { aspect-ratio: 5 / 4; }
+  .page-lines { height: 380px; }
+}
+@media (max-width: 759.98px) {
+  .map canvas { aspect-ratio: 4 / 5; }
+  .ask input { height: 56px; font-size: 17px; padding: 0 12px; }
+  .ask-line button { padding: 0 18px; }
+  .run { font-size: 13px; }
+  .run li { grid-template-columns: 8.4em minmax(0, 1fr) 5.2em; gap: 8px; }
+  .page-lines li { padding: 0 12px 0 46px; }
+  .page-lines li::before { width: 34px; }
+  .gate li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 18px 0; }
+  .gate label, .track, .numbers, .rule, .status { grid-column: 1; grid-row: auto; }
+  .status { order: 1; margin-top: 6px; }
+  .rule { order: 2; }
+  #p-trace .playground { padding: 0; }
+  .pg-trace iframe { height: 78svh; }
+  .pg-trace .wait { padding-inline: var(--gut); }
+}
+@media (forced-colors: active) {
+  .gate input, .run-bar i, .found button::before { forced-color-adjust: none; }
+}
