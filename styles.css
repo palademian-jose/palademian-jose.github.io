@@ -380,6 +380,7 @@ h1 .ch { display: inline-block; white-space: pre; }
 .about-grid { margin-top: clamp(28px, 3.4vw, 56px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
 .prose { grid-column: 1 / 7; font-size: clamp(20px, 1.8vw, 27px); line-height: 1.45; letter-spacing: -0.012em; max-width: 60ch; }
 .prose p + p { margin-top: 1.1em; }
+.prose .note { padding-left: 16px; border-left: 6px solid var(--bar); }
 .timeline { --dot: 14px; grid-column: 8 / -1; position: relative; padding-left: 40px; display: grid; gap: clamp(28px, 3vw, 44px); }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 4px; background: var(--line); }
 .timeline::after { background: var(--bar); transform: scaleY(var(--tl, 1)); transform-origin: top; }
